@@ -6,6 +6,7 @@ import type { Settings, ChannelEntry } from "@shared/types";
 // ── Elements ──
 const dailyLimitInput = document.getElementById("daily-limit") as HTMLInputElement;
 const resetHourSelect = document.getElementById("reset-hour") as HTMLSelectElement;
+const showIntentionBarCheckbox = document.getElementById("show-intention-bar") as HTMLInputElement;
 const saveBtn = document.getElementById("save-btn")!;
 const saveStatus = document.getElementById("save-status")!;
 const whitelistInput = document.getElementById("whitelist-input") as HTMLInputElement;
@@ -157,6 +158,7 @@ async function loadSettings() {
     const settings = response.data as Settings;
     dailyLimitInput.value = String(settings.dailyLimitMinutes);
     resetHourSelect.value = String(settings.resetHour);
+    showIntentionBarCheckbox.checked = settings.showIntentionBar ?? true;
     whitelist = settings.channelWhitelist ?? [];
     renderWhitelist();
     blacklist = settings.channelBlacklist ?? [];
@@ -168,11 +170,12 @@ async function loadSettings() {
 saveBtn.addEventListener("click", async () => {
   const dailyLimitMinutes = Math.max(1, parseInt(dailyLimitInput.value, 10) || 30);
   const resetHour = parseInt(resetHourSelect.value, 10) || 6;
+  const showIntentionBar = showIntentionBarCheckbox.checked;
 
   dailyLimitInput.value = String(dailyLimitMinutes);
 
   await chrome.runtime.sendMessage(
-    createMessage(MSG.SET_SETTINGS, { dailyLimitMinutes, resetHour }),
+    createMessage(MSG.SET_SETTINGS, { dailyLimitMinutes, resetHour, showIntentionBar }),
   );
 
   flashSaved();

@@ -37,7 +37,7 @@ export async function loadSettings(): Promise<Settings> {
   const result = await chrome.storage.sync.get(STORAGE_KEYS.SETTINGS);
   const stored = result[STORAGE_KEYS.SETTINGS] as Settings | undefined;
   // Migrate old string[] whitelist entries to ChannelEntry[]
-  const rawList: unknown[] = (stored as Record<string, unknown>)?.channelWhitelist as unknown[] ?? [];
+  const rawList: unknown[] = (stored as unknown as Record<string, unknown>)?.channelWhitelist as unknown[] ?? [];
   const channelWhitelist: ChannelEntry[] = rawList.map((e) => {
     if (typeof e === "string") {
       return { name: e, url: `https://www.youtube.com/@${encodeURIComponent(e)}` };
@@ -45,7 +45,7 @@ export async function loadSettings(): Promise<Settings> {
     return e as ChannelEntry;
   });
 
-  const rawBlacklist: unknown[] = (stored as Record<string, unknown>)?.channelBlacklist as unknown[] ?? [];
+  const rawBlacklist: unknown[] = (stored as unknown as Record<string, unknown>)?.channelBlacklist as unknown[] ?? [];
   const channelBlacklist: ChannelEntry[] = rawBlacklist.map((e) => {
     if (typeof e === "string") {
       return { name: e, url: `https://www.youtube.com/@${encodeURIComponent(e)}` };
@@ -58,6 +58,7 @@ export async function loadSettings(): Promise<Settings> {
     resetHour: stored?.resetHour ?? DEFAULTS.RESET_HOUR,
     channelWhitelist,
     channelBlacklist,
+    showIntentionBar: stored?.showIntentionBar ?? true,
   };
 }
 

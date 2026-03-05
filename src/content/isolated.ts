@@ -5,7 +5,7 @@
 // IMMEDIATELY hide body to prevent content flash (before any imports execute)
 document.documentElement.classList.add("iy-body-hidden");
 
-import { MSG } from "@shared/messages";
+import { MSG, createMessage } from "@shared/messages";
 import { detectPageType, getVideoIdFromUrl, CSS_PREFIX } from "@shared/constants";
 import type { QueueItem } from "@shared/types";
 
@@ -14,7 +14,7 @@ import { replaceHomepage, updateHomeTimer, updateHomeQueue, cleanupHomepage } fr
 import { replaceSidebar, updateSidebarTimer, updateSidebarQueue, cleanupSidebar } from "./sidebar";
 import { injectQueueButtons, refreshQueueButtonStates, cleanupSubscriptions } from "./subscriptions";
 import { injectChannelPage, cleanupChannel } from "./channel";
-import { injectIntentionBar } from "./intentionBar";
+import { injectIntentionBar, cleanupIntentionBar } from "./intentionBar";
 import { showBlockPage, removeBlockPage } from "./blocker";
 import { startPlaybackTracking, stopAllTracking } from "./tracker";
 
@@ -58,10 +58,22 @@ async function init() {
     currentIntention = "Unknown";
   }
 
-  // Inject persistent intention banner below the YT header
-  injectIntentionBar(currentIntention!, windowId, (newText) => {
-    currentIntention = newText;
-  });
+  // Inject persistent intention banner below the YT header (if enabled in settings)
+  try {
+    const settingsRes = await chrome.runtime.sendMessage(createMessage(MSG.GET_SETTINGS, {}));
+    const showBar = settingsRes?.data?.showIntentionBar ?? true;
+    if (showBar) {
+      injectIntentionBar(currentIntention!, windowId, (newText) => {
+        currentIntention = newText;
+      });
+    } else {
+      cleanupIntentionBar();
+    }
+  } catch {
+    injectIntentionBar(currentIntention!, windowId, (newText) => {
+      currentIntention = newText;
+    });
+  }
 
   // Now handle the current page
   await handlePage();

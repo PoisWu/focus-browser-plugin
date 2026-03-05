@@ -31,6 +31,7 @@ export interface Settings {
   resetHour: number; // 0-23, default 6
   channelWhitelist: ChannelEntry[]; // empty = allow all
   channelBlacklist: ChannelEntry[]; // always blocked, takes priority over whitelist
+  showIntentionBar: boolean; // default true
 }
 
 export type PageType =

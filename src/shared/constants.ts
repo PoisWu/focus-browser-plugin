@@ -23,9 +23,9 @@ export const SELECTORS = {
 
   // Channel page
   CHANNEL_NAME:
-    "ytd-channel-name yt-formatted-string, h1.dynamic-text-view-model-wiz__h1",
+    "ytd-channel-name yt-formatted-string, h1.dynamic-text-view-model-wiz__h1, yt-dynamic-text-view-model",
   CHANNEL_ACTIONS:
-    "yt-flexible-actions-view-model, #inner-header-container #buttons",
+    "yt-flexible-actions-view-model, #inner-header-container #buttons, #channel-header-container #buttons, ytd-channel-header-renderer #buttons, #header-container #buttons, yt-page-header-renderer yt-page-header-view-model, #page-header",
   CHANNEL_VIDEO_CARD:
     "ytd-grid-video-renderer, ytd-rich-item-renderer, ytd-video-renderer",
 
