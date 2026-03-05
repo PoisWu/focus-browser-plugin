@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intentional YouTube — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-container">
+    <h1>Intentional YouTube — Settings</h1>
+
+    <section class="options-section">
+      <h2>Daily Playback Limit</h2>
+      <div class="option-row">
+        <label for="daily-limit">Maximum minutes per day:</label>
+        <input type="number" id="daily-limit" min="1" max="1440" value="30" />
+      </div>
+      <p class="option-help">
+        Video playback stops when you reach this limit. Resets at the hour below.
+      </p>
+    </section>
+
+    <section class="options-section">
+      <h2>Reset Hour</h2>
+      <div class="option-row">
+        <label for="reset-hour">New day starts at:</label>
+        <select id="reset-hour">
+          <!-- populated by script -->
+        </select>
+      </div>
+      <p class="option-help">
+        Your daily timer resets at this hour each day. Default: 6:00 AM.
+      </p>
+    </section>
+
+    <div class="options-actions">
+      <button id="save-btn" class="btn-primary">Save Settings</button>
+      <span id="save-status" class="save-status"></span>
+    </div>
+
+    <section class="options-section" style="margin-top: 32px">
+      <h2>Channel Whitelist</h2>
+      <p class="option-help" style="margin-bottom: 14px">
+        When the whitelist is non-empty, only videos from listed channels show an
+        &ldquo;+ Queue&rdquo; button. Leave empty to allow all channels.
+      </p>
+      <div class="whitelist-input-row">
+        <input
+          type="text"
+          id="whitelist-input"
+          class="whitelist-input"
+          placeholder="Channel name, e.g. Fireship"
+          autocomplete="off"
+        />
+        <button id="whitelist-add-btn" class="btn-add">Add</button>
+      </div>
+      <ul class="whitelist-list" id="whitelist-list"></ul>
+    </section>
+
+    <section class="options-section" style="margin-top: 32px">
+      <h2>Channel Blacklist</h2>
+      <p class="option-help" style="margin-bottom: 14px">
+        Channels on the blacklist are completely hidden in search and subscription
+        feeds. Navigating to a blacklisted channel&rsquo;s page shows a block
+        overlay instead of their content.
+      </p>
+      <div class="whitelist-input-row">
+        <input
+          type="text"
+          id="blacklist-input"
+          class="whitelist-input"
+          placeholder="Channel name, e.g. MrBeast"
+          autocomplete="off"
+        />
+        <button id="blacklist-add-btn" class="btn-add btn-add--danger">Add</button>
+      </div>
+      <ul class="whitelist-list" id="blacklist-list"></ul>
+    </section>
+
+    <section class="options-section" style="margin-top: 32px">
+      <h2>About</h2>
+      <p class="option-help">
+        Intentional YouTube v1.0 — Hard-mode distraction blocker.<br/>
+        Built for focused, deliberate viewing. No overrides. No bypasses.
+      </p>
+    </section>
+  </div>
+
+  <script type="module" src="options.ts"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intentional YouTube</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>Intentional YouTube</h1>
+    </header>
+
+    <section class="popup-section" id="session-section">
+      <div class="section-label">Session Intention</div>
+      <div class="section-value" id="session-intention">No active session</div>
+    </section>
+
+    <section class="popup-section" id="timer-section">
+      <div class="section-label">Time Remaining Today</div>
+      <div class="timer-display">
+        <span class="timer-value" id="timer-remaining">--:--</span>
+        <span class="timer-limit" id="timer-limit">/ --:--</span>
+      </div>
+      <div class="timer-bar">
+        <div class="timer-bar-fill" id="timer-bar-fill"></div>
+      </div>
+    </section>
+
+    <section class="popup-section" id="queue-section">
+      <div class="section-label">Watch Queue</div>
+      <div class="section-value" id="queue-summary">Loading...</div>
+    </section>
+
+    <div class="popup-links">
+      <a href="#" id="open-dashboard">Dashboard</a>
+      <a href="#" id="open-options">Settings</a>
+      <a href="https://youtube.com/feed/subscriptions" id="open-subs" target="_blank">Subscriptions</a>
+    </div>
+
+    <!-- Debug Mode -->
+    <div class="debug-toggle" id="debug-toggle">⚙</div>
+    <section class="debug-panel" id="debug-panel" style="display:none">
+      <div class="section-label">Debug Tools</div>
+      <button class="debug-btn" id="debug-reset-timer">Reset Timer</button>
+      <button class="debug-btn" id="debug-clear-queue">Clear Queue</button>
+      <button class="debug-btn" id="debug-expire-session">Expire Session</button>
+      <button class="debug-btn" id="debug-set-timer-low">Set Timer 29m50s</button>
+    </section>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

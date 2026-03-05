@@ -1,0 +1,7 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "cp": true,
+        "npx vite": true,
+        "test": true
+    }
+}
