@@ -1,6 +1,7 @@
 // ── Intentional YouTube — Options Page Script ──
 
 import { MSG, createMessage } from "@shared/messages";
+import { escapeHtml } from "@shared/utils";
 import type { Settings, ChannelEntry } from "@shared/types";
 
 // ── Elements ──
@@ -180,12 +181,5 @@ saveBtn.addEventListener("click", async () => {
 
   flashSaved();
 });
-
-// ── Escape HTML helper ──
-function escapeHtml(str: string): string {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
-}
 
 loadSettings();

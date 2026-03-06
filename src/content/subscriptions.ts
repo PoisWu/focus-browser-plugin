@@ -14,28 +14,20 @@ let subsObserver: MutationObserver | null = null;
 let cachedWhitelist: ChannelEntry[] | null = null;
 let cachedBlacklist: ChannelEntry[] | null = null;
 
-async function getWhitelist(): Promise<ChannelEntry[]> {
-  if (cachedWhitelist !== null) return cachedWhitelist;
+async function getLists(): Promise<{ whitelist: ChannelEntry[]; blacklist: ChannelEntry[] }> {
+  if (cachedWhitelist !== null && cachedBlacklist !== null) {
+    return { whitelist: cachedWhitelist, blacklist: cachedBlacklist };
+  }
   try {
     const res = await chrome.runtime.sendMessage(createMessage(MSG.GET_SETTINGS, {}));
     const settings = res?.data as Settings | undefined;
     cachedWhitelist = settings?.channelWhitelist ?? [];
-  } catch {
-    cachedWhitelist = [];
-  }
-  return cachedWhitelist;
-}
-
-async function getBlacklist(): Promise<ChannelEntry[]> {
-  if (cachedBlacklist !== null) return cachedBlacklist;
-  try {
-    const res = await chrome.runtime.sendMessage(createMessage(MSG.GET_SETTINGS, {}));
-    const settings = res?.data as Settings | undefined;
     cachedBlacklist = settings?.channelBlacklist ?? [];
   } catch {
+    cachedWhitelist = [];
     cachedBlacklist = [];
   }
-  return cachedBlacklist;
+  return { whitelist: cachedWhitelist, blacklist: cachedBlacklist };
 }
 
 function isChannelBlacklisted(channelName: string, blacklist: ChannelEntry[]): boolean {
@@ -55,7 +47,7 @@ export async function injectQueueButtons(): Promise<void> {
   // Refresh caches each time the page loads
   cachedWhitelist = null;
   cachedBlacklist = null;
-  const [whitelist, blacklist] = await Promise.all([getWhitelist(), getBlacklist()]);
+  const { whitelist, blacklist } = await getLists();
   processVideoCards(whitelist, blacklist);
   observeNewCards(whitelist, blacklist);
 }

@@ -4,16 +4,12 @@
 export const SELECTORS = {
   // Homepage feed containers
   HOME_FEED: "ytd-rich-grid-renderer, ytd-browse[page-subtype='home'] #contents",
-  HOME_BROWSE: "ytd-browse[page-subtype='home']",
   SHORTS_SHELF: "ytd-rich-shelf-renderer[is-shorts]",
-  TRENDING: "ytd-browse[page-subtype='trending']",
 
   // Watch page
   SIDEBAR_RECOMMENDATIONS:
     "#secondary ytd-watch-next-secondary-results-renderer",
   SECONDARY_CONTAINER: "#secondary",
-  VIDEO_PLAYER: "video",
-  PLAYER_CONTAINER: "#movie_player",
 
   // Subscriptions & search feed — ytd-video-renderer appears on both
   SUBSCRIPTION_VIDEO_CARD:
@@ -24,15 +20,8 @@ export const SELECTORS = {
   // Channel page
   CHANNEL_NAME:
     "ytd-channel-name yt-formatted-string, h1.dynamic-text-view-model-wiz__h1, yt-dynamic-text-view-model",
-  CHANNEL_ACTIONS:
-    "yt-flexible-actions-view-model, #inner-header-container #buttons, #channel-header-container #buttons, ytd-channel-header-renderer #buttons, #header-container #buttons, yt-page-header-renderer yt-page-header-view-model, #page-header",
   CHANNEL_VIDEO_CARD:
     "ytd-grid-video-renderer, ytd-rich-item-renderer, ytd-video-renderer",
-
-  // General
-  SEARCH_BOX: "ytd-searchbox",
-  MASTHEAD: "#masthead-container",
-  APP: "ytd-app",
 } as const;
 
 // ── Storage keys ──

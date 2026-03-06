@@ -2,16 +2,15 @@
 
 import { MSG, createMessage } from "@shared/messages";
 import { CSS_PREFIX, SELECTORS } from "@shared/constants";
+import { escapeHtml } from "@shared/utils";
 import type { Settings, ChannelEntry } from "@shared/types";
 import { injectQueueButtons, cleanupSubscriptions } from "./subscriptions";
 
 const CHANNEL_BAR_ID     = `${CSS_PREFIX}channel-bar`;
-const TOGGLE_BTN_ID      = `${CSS_PREFIX}whitelist-toggle-btn`;
-const TOGGLE_CLASS       = `${CSS_PREFIX}whitelist-toggle-btn`;
+const WHITELIST_BTN_CLASS = `${CSS_PREFIX}whitelist-toggle-btn`;
 const WHITELISTED_CLASS  = `${CSS_PREFIX}whitelisted`;
 
-const BLACKLIST_BTN_ID   = `${CSS_PREFIX}blacklist-toggle-btn`;
-const BLACKLIST_CLASS    = `${CSS_PREFIX}blacklist-toggle-btn`;
+const BLACKLIST_BTN_CLASS = `${CSS_PREFIX}blacklist-toggle-btn`;
 const BLACKLISTED_CLASS  = `${CSS_PREFIX}blacklisted`;
 
 const CHANNEL_OVERLAY_ID = `${CSS_PREFIX}channel-block-overlay`;
@@ -116,14 +115,12 @@ function renderChannelBar(
   bar.className = `${CSS_PREFIX}channel-bar`;
 
   const wlBtn = document.createElement("button");
-  wlBtn.id = TOGGLE_BTN_ID;
-  wlBtn.className = TOGGLE_CLASS;
+  wlBtn.className = WHITELIST_BTN_CLASS;
   wlBtn.title = "Add / remove this channel from your whitelist";
   setWhitelistBtnState(wlBtn, isWhitelisted);
 
   const blBtn = document.createElement("button");
-  blBtn.id = BLACKLIST_BTN_ID;
-  blBtn.className = BLACKLIST_CLASS;
+  blBtn.className = BLACKLIST_BTN_CLASS;
   blBtn.title = "Add / remove this channel from your blacklist";
   setBlacklistBtnState(blBtn, isBlacklisted);
 
@@ -260,8 +257,4 @@ async function getSettings(): Promise<Settings | undefined> {
   }
 }
 
-function escapeHtml(str: string): string {
-  const div         = document.createElement("div");
-  div.textContent   = str;
-  return div.innerHTML;
-}
+

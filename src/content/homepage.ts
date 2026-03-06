@@ -3,6 +3,7 @@
 import { MSG, createMessage } from "@shared/messages";
 import { CSS_PREFIX, SELECTORS } from "@shared/constants";
 import { formatTimeRemaining } from "../background/timer";
+import { escapeHtml } from "@shared/utils";
 import type { QueueItem } from "@shared/types";
 
 const PANEL_ID = `${CSS_PREFIX}home-panel`;
@@ -177,12 +178,6 @@ export function updateHomeQueue(queue: QueueItem[]) {
   if (count) {
     count.textContent = `${queue.length} video${queue.length !== 1 ? "s" : ""}`;
   }
-}
-
-function escapeHtml(str: string): string {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 /**

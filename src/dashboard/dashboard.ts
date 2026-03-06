@@ -2,6 +2,7 @@
 
 import { MSG, createMessage } from "@shared/messages";
 import { formatTimeRemaining } from "../background/timer";
+import { escapeHtml } from "@shared/utils";
 import type { QueueItem } from "@shared/types";
 
 // ── Elements ──
@@ -233,13 +234,6 @@ clearAllBtn.addEventListener("click", async () => {
   updateStats();
   renderQueue();
 });
-
-// ── Escape HTML ──
-function escapeHtml(str: string): string {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
-}
 
 // ── Init ──
 loadData();

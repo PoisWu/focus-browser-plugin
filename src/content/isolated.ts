@@ -9,7 +9,7 @@ import { MSG, createMessage } from "@shared/messages";
 import { detectPageType, getVideoIdFromUrl, CSS_PREFIX } from "@shared/constants";
 import type { QueueItem } from "@shared/types";
 
-import { ensureSessionIntent, getCurrentIntention, getWindowId } from "./modal";
+import { ensureSessionIntent, getWindowId } from "./modal";
 import { replaceHomepage, updateHomeTimer, updateHomeQueue, cleanupHomepage } from "./homepage";
 import { replaceSidebar, updateSidebarTimer, updateSidebarQueue, cleanupSidebar } from "./sidebar";
 import { injectQueueButtons, refreshQueueButtonStates, cleanupSubscriptions } from "./subscriptions";

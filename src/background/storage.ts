@@ -69,12 +69,12 @@ export async function saveSettings(settings: Settings): Promise<void> {
 // ── Sessions ──
 // Sessions are stored as a map of windowId → SessionState.
 
-export async function loadSessions(): Promise<Record<number, SessionState>> {
+async function loadSessions(): Promise<Record<number, SessionState>> {
   const result = await chrome.storage.session.get(STORAGE_KEYS.SESSIONS);
   return (result[STORAGE_KEYS.SESSIONS] as Record<number, SessionState>) ?? {};
 }
 
-export async function saveSessions(
+async function saveSessions(
   sessions: Record<number, SessionState>,
 ): Promise<void> {
   await chrome.storage.session.set({ [STORAGE_KEYS.SESSIONS]: sessions });

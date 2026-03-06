@@ -3,6 +3,7 @@
 import { MSG, createMessage } from "@shared/messages";
 import { CSS_PREFIX, SELECTORS, getVideoIdFromUrl } from "@shared/constants";
 import { formatTimeRemaining } from "../background/timer";
+import { escapeHtml } from "@shared/utils";
 import type { QueueItem } from "@shared/types";
 
 const SIDEBAR_ID = `${CSS_PREFIX}sidebar`;
@@ -80,8 +81,7 @@ async function renderSidebar(intention: string) {
   // Insert into the secondary column
   const secondary =
     document.querySelector(SELECTORS.SECONDARY_CONTAINER) ||
-    document.querySelector("#secondary-inner") ||
-    document.querySelector("#secondary");
+    document.querySelector("#secondary-inner");
 
   if (secondary) {
     secondary.prepend(sidebar);
@@ -172,12 +172,6 @@ export function updateSidebarQueue(queue: QueueItem[]) {
     queue.length === 0
       ? `<p class="${CSS_PREFIX}empty-sidebar-queue">Queue is empty</p>`
       : queue.map((item) => renderSidebarQueueItem(item, currentVideoId)).join("");
-}
-
-function escapeHtml(str: string): string {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 /**

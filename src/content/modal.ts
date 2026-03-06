@@ -121,16 +121,4 @@ function unhideBody() {
   document.documentElement.classList.remove(`${CSS_PREFIX}body-hidden`);
 }
 
-/**
- * Get the current session intention for display in other parts of the UI.
- */
-export async function getCurrentIntention(): Promise<string | null> {
-  const windowId = await getWindowId();
-  const response = await chrome.runtime.sendMessage(
-    createMessage(MSG.GET_SESSION, { windowId }),
-  );
-  if (response?.success && response.data) {
-    return (response.data as SessionState).intention;
-  }
-  return null;
-}
+
