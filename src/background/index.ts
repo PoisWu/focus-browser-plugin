@@ -55,8 +55,14 @@ async function persistTimerIfDirty() {
   }
 }
 
-// Periodic flush
-setInterval(persistTimerIfDirty, 5000);
+// Use chrome.alarms for reliable MV3 periodic persistence
+// (setInterval is unreliable in service workers that can be suspended)
+chrome.alarms.create("iy-persist-timer", { periodInMinutes: 1 / 12 }); // every 5 seconds
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === "iy-persist-timer") {
+    persistTimerIfDirty();
+  }
+});
 
 // ── Broadcast to all YouTube tabs ──
 async function broadcastToYouTubeTabs(message: unknown) {

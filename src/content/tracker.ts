@@ -7,13 +7,17 @@ import { DEFAULTS } from "@shared/constants";
 let trackingInterval: ReturnType<typeof setInterval> | null = null;
 let currentVideo: HTMLVideoElement | null = null;
 let isPlaying = false;
+let videoObserver: MutationObserver | null = null;
 
 /**
  * Start tracking the current video element's playtime.
+ * Safe to call multiple times — idempotent.
  */
 export function startPlaybackTracking(): void {
   findAndAttachVideo();
-  observeVideoChanges();
+  if (!videoObserver) {
+    observeVideoChanges();
+  }
 }
 
 function findAndAttachVideo() {
@@ -30,10 +34,8 @@ function attachVideo(video: HTMLVideoElement) {
   video.addEventListener("play", onPlay);
   video.addEventListener("pause", onPause);
   video.addEventListener("ended", onEnded);
-  video.addEventListener("seeking", onPause); // Pause tracking during seeks
-  video.addEventListener("seeked", () => {
-    if (!video.paused) onPlay();
-  });
+  video.addEventListener("seeking", onPause);
+  video.addEventListener("seeked", onSeeked);
 
   // If video is already playing
   if (!video.paused) {
@@ -41,11 +43,17 @@ function attachVideo(video: HTMLVideoElement) {
   }
 }
 
+function onSeeked() {
+  if (currentVideo && !currentVideo.paused) onPlay();
+}
+
 function detachVideo() {
   if (currentVideo) {
     currentVideo.removeEventListener("play", onPlay);
     currentVideo.removeEventListener("pause", onPause);
     currentVideo.removeEventListener("ended", onEnded);
+    currentVideo.removeEventListener("seeking", onPause);
+    currentVideo.removeEventListener("seeked", onSeeked);
     currentVideo = null;
   }
   stopReporting();
@@ -100,6 +108,7 @@ function stopReporting() {
 
 /**
  * Watch for YouTube replacing the <video> element during SPA navigation.
+ * Only one observer is created; subsequent calls are no-ops.
  */
 function observeVideoChanges() {
   const observer = new MutationObserver(() => {
@@ -115,6 +124,7 @@ function observeVideoChanges() {
     document.querySelector("ytd-player") ||
     document.body;
   observer.observe(target, { childList: true, subtree: true });
+  videoObserver = observer;
 }
 
 /**
@@ -124,6 +134,10 @@ export function stopAllTracking() {
   isPlaying = false;
   stopReporting();
   detachVideo();
+
+  // Disconnect the video observer so it can't restart tracking
+  videoObserver?.disconnect();
+  videoObserver = null;
 
   // Pause the video
   document.querySelectorAll("video").forEach((v) => {

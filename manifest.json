@@ -7,7 +7,8 @@
         "storage",
         "unlimitedStorage",
         "tabs",
-        "webNavigation"
+        "webNavigation",
+        "alarms"
     ],
     "host_permissions": [
         "*://*.youtube.com/*"
